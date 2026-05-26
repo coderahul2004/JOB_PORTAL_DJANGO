@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Applications — TalentBridge{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="fw-bold mb-4"><i class="bi bi-file-earmark-text me-2 text-primary"></i>My Applications</h2>
+  <div id="apps-list">
+    <div class="spinner-overlay"><div class="spinner-border text-primary"></div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/applications.js"></script>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}TalentBridge — Find Your Dream Job{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <h1 class="mb-3">The next step in your<br><span style="color:#93c5fd">professional journey.</span></h1>
+        <p class="lead mb-4 opacity-75">Connect with top-tier companies and discover roles that match your ambition.</p>
+        <form class="hero-search input-group input-group-lg shadow mb-4" id="hero-search-form">
+          <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" id="hero-q" class="form-control border-start-0 border-end-0 ps-0"
+                 placeholder="Job title, keywords, or company…" />
+          <button class="btn btn-warning fw-semibold px-4" type="submit">Search</button>
+        </form>
+        <div class="d-flex flex-wrap justify-content-center gap-3" id="stats-row">
+          <span class="stat-pill"><i class="bi bi-briefcase"></i> <span id="stat-jobs">—</span> active jobs</span>
+          <span class="stat-pill"><i class="bi bi-building"></i> <span id="stat-companies">—</span> companies</span>
+          <span class="stat-pill"><i class="bi bi-people"></i> <span id="stat-apps">—</span> applications</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Browse by Category</h2>
+    <div class="row g-3" id="categories-row">
+      <div class="col-12 spinner-overlay"><div class="spinner-border text-primary"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Jobs -->
+<section class="py-4 bg-white border-top border-bottom">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold mb-0">Featured Jobs</h2>
+      <a href="/jobs" class="btn btn-outline-primary btn-sm">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3" id="featured-jobs">
+      <div class="col-12 spinner-overlay"><div class="spinner-border text-primary"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Companies -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold mb-0">Top Companies</h2>
+      <a href="/companies" class="btn btn-outline-primary btn-sm">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3" id="featured-companies">
+      <div class="col-12 spinner-overlay"><div class="spinner-border text-primary"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="py-5" style="background:linear-gradient(135deg,#1e3a5f,#2563eb);color:#fff">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-2">Ready to hire top talent?</h2>
+    <p class="opacity-75 mb-4">Post your job in minutes and reach thousands of qualified candidates.</p>
+    <a href="/post-job" class="btn btn-warning btn-lg fw-semibold px-5">Post a Job</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/home.js"></script>
+{% endblock %}

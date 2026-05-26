@@ -1,0 +1,43 @@
+"""
+URL configuration for jobportal project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/6.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from . import html_views
+
+urlpatterns = [
+    path('api/admin/', admin.site.urls),
+    path('api/', include('accounts.urls')),
+    path('api/', include('jobs.urls')),
+
+    path('', html_views.home),
+    path('jobs', html_views.jobs),
+    path('jobs/<int:pk>', html_views.job_detail),
+    path('companies', html_views.companies),
+    path('companies/<int:pk>', html_views.company_detail),
+    path('login/', html_views.login_page),
+    path('register', html_views.register_page),
+    path('dashboard', html_views.dashboard),
+    path('applications', html_views.applications),
+    path('post-job', html_views.post_job),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
